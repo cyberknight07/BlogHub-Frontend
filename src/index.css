@@ -1015,6 +1015,26 @@ select {
   color: var(--muted);
 }
 
+.write-excerpt {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  outline: none;
+  padding-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--secondary);
+  line-height: 1;
+  margin-bottom: 24px;
+  resize: none;
+  background: transparent;
+  display: block;
+}
+
+.write-excerpt::placeholder {
+  color: var(--muted);
+}
+
 .write-tags {
   width: 100%;
   border: none;
@@ -1025,7 +1045,7 @@ select {
   font-size: 16px;
   color: var(--secondary);
   padding: 14px 0;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   background: transparent;
   display: block;
 }
@@ -1042,7 +1062,7 @@ select {
   font-size: 20px;
   line-height: 1.75;
   color: var(--text);
-  min-height: 500px;
+  min-height: 580px;
   resize: none;
   background: transparent;
   display: block;

@@ -79,9 +79,15 @@ export default function WritePost() {
     saveMutation.mutate({ status })
   }
 
-  const autoResize = (e) => {
-    e.target.style.height = 'auto'
-    e.target.style.height = e.target.scrollHeight + 'px'
+  // const autoResize = (e) => {
+  //   e.target.style.height = 'auto'
+  //   e.target.style.height = e.target.scrollHeight + 'px'
+  // }
+
+  const handleChange = (e) => {
+    e.preventDefault();
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+    // autoResize(e)
   }
 
   if (isEditing && isLoading) return <Spinner />
@@ -139,30 +145,36 @@ export default function WritePost() {
               ref={titleRef}
               className="write-title"
               placeholder="Title"
+              name='title'
               value={form.title}
               rows={1}
-              onChange={(e) => {
-                setForm((f) => ({ ...f, title: e.target.value }))
-                autoResize(e)
-              }}
+              onChange={handleChange}
             />
 
             <input
               type="text"
               className="write-tags"
+              name='tags'
               placeholder="Tags (comma separated — e.g. Technology, Design, Science)"
               value={form.tags}
-              onChange={(e) => setForm((f) => ({ ...f, tags: e.target.value }))}
+              onChange={handleChange}
+            />
+
+            <textarea
+              className="write-excerpt"
+              placeholder="Short Description"
+              name='excerpt'
+              value={form.excerpt}
+              rows={1}
+              onChange={handleChange}
             />
 
             <textarea
               className="write-body"
               placeholder="Tell your story… (Markdown supported)"
+              name='content'
               value={form.content}
-              onChange={(e) => {
-                setForm((f) => ({ ...f, content: e.target.value }))
-                autoResize(e)
-              }}
+              onChange={handleChange}
             />
           </>
         )}
